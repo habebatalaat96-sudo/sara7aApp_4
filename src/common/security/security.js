@@ -1,8 +1,11 @@
 import jwt from 'jsonwebtoken'
 import { env } from '../../../config/index.js'
+import {randomUUID} from "crypto"
 
 export const generate_token = (user)=>{
 
+
+    const jwtid = randomUUID()
     let signature = undefined
             let audience = undefined
             switch (user.role) {
@@ -20,10 +23,10 @@ export const generate_token = (user)=>{
             console.log(signature);
     
               let token = jwt.sign({ id: user._id }, signature, {
-                            // expiresIn: '1d',
+                            expiresIn: 30*60,
                             // // notBefore:"30s", // after 30 s hysht3l ,
                             // issuer: host,  // ana 5arg mneen ,
-                            audience
+                            jwtid
                         })
                         return token
 }

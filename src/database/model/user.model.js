@@ -63,7 +63,9 @@ const userSchema =new mongoose.Schema({
         enum : Object.values(RoleEnums) ,
         default : RoleEnums.User
 
-    }
+    } ,
+    changeCredential : Date ,
+    confirmed : Boolean
 })
 
 userSchema.virtual('userName').set(function(value){

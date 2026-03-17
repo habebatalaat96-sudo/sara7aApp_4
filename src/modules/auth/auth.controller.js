@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { signup, login, getUserById, signupGoogle,shareProfile,updateProfile, updatePassword } from './auth.service.js'
+import { signup, login, signupGoogle,shareProfile,updateProfile, updatePassword, logout, getProfile } from './auth.service.js'
 import { RoleEnums, SuccessResponse } from "../../common/index.js";
 import { auth } from "../../common/middleware/auth.js";
 import { validation } from "../../common/middleware/validation.js";
@@ -25,15 +25,7 @@ router.post('/login', async (req, res) => {
 })
 
 
-router.get('/get-user-by-id', auth, authorization([RoleEnums.user]), countViews, async (req, res) => {
-
-
-  let userData = await getUserById(req.userId)
-  res.json({
-    user: userData,
-    count: req.count_views
-  })
-})
+router.get('/get-profile', auth, authorization([RoleEnums.user]), countViews, getProfile)
 
 
 router.get('/get-access-from-refresh', async (req, res) => {
@@ -58,6 +50,7 @@ router.post('/signup/gmail', async (req, res) => {
 router.get('/share-profile/:id',validation(shareProfileSchema),shareProfile )
 router.patch('/update-profile',auth,validation(updateProfileSchema),updateProfile )
 router.patch('/update-password',auth,validation(updatePasswordSchema),updatePassword )
+router.post('/logout',auth,logout )
 
 
 

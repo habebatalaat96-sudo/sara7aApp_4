@@ -16,7 +16,7 @@ export const signUpSchema = {
         gender : joi.string().valid(...Object.values(GenderEnums)),
         
     }).required() ,
-file: general_rules.file.required()
+// file: general_rules.file.required()
 // files: joi.array().max(2).items(general_rules.files.required())
 
 

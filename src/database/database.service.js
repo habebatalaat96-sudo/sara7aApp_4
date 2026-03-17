@@ -41,3 +41,11 @@ export const create = async ({
     return await model.create(data)
 
 }
+
+
+export const deleteMany = async ({model ,
+    filter ={}
+}={})=>{
+
+return await model.deleteMany(filter)
+}
